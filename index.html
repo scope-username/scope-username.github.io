@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish</title>
+<meta name="description" content="Ashish — software engineer with 10+ years across architecture, full-stack development, quality, infrastructure, automation, SOC 2 compliance, agentic AI, and engineering leadership.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000000' stroke='%232e2e2b' stroke-width='2'/%3E%3Cpath d='M17 48 32 15l15 33h-7l-2.6-6H26.6L24 48h-7Zm11.6-12h6.8L32 28.4 28.6 36Z' fill='%23f2f0eb'/%3E%3Ccircle cx='50' cy='46' r='3.5' fill='%23ff7b52'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #0d0d0c;
+    --ink: #f2f0eb;
+    --muted: #9c988f;
+    --line: #232320;
+    --line-strong: #34342f;
+    --accent: #ff7b52;
+    --sans: "Avenir Next", "Avenir", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --gutter: clamp(1.25rem, 5vw, 3.5rem);
+    --max: 1120px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--ink); color: var(--bg); padding: .6rem 1rem; font-size: .85rem;
+  }
+  .skip:focus { left: 1rem; top: 1rem; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* Top bar */
+  .top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(0, 0, 0, 0.86);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    min-height: 3.75rem;
+  }
+  .brand {
+    font-family: var(--mono); font-size: .78rem; letter-spacing: .08em;
+    text-transform: uppercase; text-decoration: none; font-weight: 600;
+    display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap;
+  }
+  .brand::before {
+    content: ""; width: .48rem; height: .48rem; background: var(--accent); border-radius: 50%;
+  }
+  .nav { display: flex; gap: 1.35rem; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    font-family: var(--mono); font-size: .69rem; letter-spacing: .09em; text-transform: uppercase;
+    text-decoration: none; color: var(--muted); white-space: nowrap; padding: .35rem 0;
+    transition: color .15s ease;
+  }
+  .nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding-top: clamp(4.5rem, 12vw, 8.75rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .eyebrow {
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem;
+  }
+  .eyebrow .dot { width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); flex: none; }
+  .eyebrow .sep { color: var(--line-strong); }
+  h1 {
+    font-size: clamp(4.4rem, 17vw, 11.75rem);
+    line-height: .85; letter-spacing: -.055em; font-weight: 650;
+    margin: 0 0 clamp(1.75rem, 4vw, 3rem);
+    color: var(--ink);
+  }
+  h1 span { color: var(--accent); }
+  .hero-lede {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3.35vw, 2.45rem);
+    line-height: 1.22; letter-spacing: -.012em;
+    max-width: 26ch; margin: 0 0 1.75rem; text-wrap: balance;
+  }
+  .hero-lede em { font-style: italic; color: var(--accent); }
+  .hero-copy {
+    max-width: 60ch; margin: 0; color: var(--muted);
+    font-size: clamp(1rem, 1.3vw, 1.075rem);
+  }
+  .hero-copy strong { color: var(--ink); font-weight: 600; }
+
+  /* Stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    margin-top: clamp(3rem, 7vw, 5.5rem);
+  }
+  .stat { padding: 1.55rem 1.5rem 1.45rem 0; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  .stat-v {
+    display: block; font-size: clamp(1.6rem, 2.8vw, 2.1rem); font-weight: 600;
+    letter-spacing: -.03em; line-height: 1.08; margin-bottom: .45rem; color: var(--ink);
+  }
+  .stat-l {
+    display: block; font-family: var(--mono); font-size: .67rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); line-height: 1.55;
+  }
+
+  /* Sections */
+  .section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; border-top: 1px solid var(--line); }
+  .section-grid {
+    display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start;
+  }
+  .sec-label {
+    position: sticky; top: 5.5rem;
+    display: flex; align-items: baseline; gap: .7rem; margin: 0;
+    font-family: var(--mono); font-size: .71rem; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+  }
+  .sec-label .n { color: var(--accent); }
+  .lead {
+    font-family: var(--serif); font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    line-height: 1.24; letter-spacing: -.012em; margin: 0 0 1.6rem; max-width: 25ch;
+    text-wrap: balance;
+  }
+  .lead em { font-style: italic; color: var(--accent); }
+  .prose p { margin: 0 0 1.2rem; max-width: 63ch; color: var(--muted); }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--ink); font-weight: 600; }
+
+  /* Capabilities */
+  .cards {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.35rem clamp(1.75rem, 4vw, 3.5rem);
+  }
+  .card { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .card-n {
+    font-family: var(--mono); font-size: .67rem; letter-spacing: .08em;
+    color: var(--accent); margin: 0 0 .55rem;
+  }
+  .card h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -.01em; margin: 0 0 .48rem; color: var(--ink); }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.62; }
+
+  .callout {
+    margin-top: 2.6rem; padding: 1.55rem 1.75rem;
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    display: grid; grid-template-columns: 170px minmax(0, 1fr);
+    gap: .5rem clamp(1rem, 3vw, 2.5rem); align-items: baseline;
+  }
+  .callout h3 {
+    margin: 0; font-family: var(--mono); font-size: .69rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
+  }
+  .callout p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 62ch; }
+  .callout strong { color: var(--ink); font-weight: 600; }
+
+  /* Approach */
+  .steps {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.1rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .step { border-top: 1px solid var(--line); padding-top: 1.05rem; }
+  .step-n {
+    display: block; font-family: var(--mono); font-size: .67rem; letter-spacing: .1em;
+    color: var(--accent); margin-bottom: .5rem;
+  }
+  .step h3 { font-size: 1.02rem; font-weight: 600; margin: 0 0 .42rem; letter-spacing: -.01em; color: var(--ink); }
+  .step p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+  .after {
+    margin: 2.4rem 0 0; padding-top: 1.35rem; border-top: 1px solid var(--line);
+    font-family: var(--serif); font-size: 1.22rem; line-height: 1.4; color: var(--ink);
+    max-width: 42ch;
+  }
+  .after em { color: var(--accent); font-style: italic; }
+
+  /* Domains */
+  .domains { display: grid; }
+  .domain {
+    display: grid; grid-template-columns: minmax(0, 235px) minmax(0, 1fr);
+    gap: .35rem clamp(1rem, 3vw, 2.5rem); align-items: baseline;
+    border-top: 1px solid var(--line); padding: 1.45rem 0;
+  }
+  .domain:last-child { border-bottom: 1px solid var(--line); }
+  .domain h3 {
+    margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -.01em; color: var(--ink);
+  }
+  .domain p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 60ch; line-height: 1.62; }
+
+  /* Toolkit */
+  .stack {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.1rem clamp(1.75rem, 4vw, 3.5rem);
+  }
+  .stack-group { border-top: 1px solid var(--line); padding-top: 1.05rem; }
+  .stack-group dt {
+    font-family: var(--mono); font-size: .67rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 .62rem;
+  }
+  .stack-group dd {
+    margin: 0; font-size: .95rem; line-height: 1.65; color: var(--ink);
+    display: flex; flex-wrap: wrap; gap: .3rem .9rem;
+  }
+  .stack-group dd span {
+    display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap;
+  }
+  .stack-group dd span::before {
+    content: ""; width: .22rem; height: .22rem; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* Open Source panel */
+  .builder { padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.75rem); border-top: 1px solid var(--line); }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    padding: clamp(2rem, 6vw, 4.25rem);
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 4rem); align-items: start;
+  }
+  .panel-label {
+    font-family: var(--mono); font-size: .69rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 1.4rem;
+    display: flex; align-items: center; gap: .55rem;
+  }
+  .panel-label .n { color: var(--accent); }
+  .panel h2 {
+    font-family: var(--serif); font-weight: 400; color: var(--ink);
+    font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.04;
+    letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  }
+  .panel h2 em { font-style: italic; color: var(--accent); }
+  .panel-body p { margin: 0 0 1.15rem; color: var(--muted); font-size: .97rem; line-height: 1.66; }
+  .panel-body p:last-child { margin-bottom: 0; }
+  .panel-body strong { color: var(--ink); font-weight: 600; }
+  .panel-list {
+    list-style: none; margin: 1.5rem 0 0; padding: 1.2rem 0 0;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: .6rem 1.35rem;
+    font-family: var(--mono); font-size: .67rem; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .panel-list li { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
+  .panel-list li::before {
+    content: ""; width: .3rem; height: .3rem; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  /* Footer */
+  .foot { border-top: 1px solid var(--line); padding: 1.6rem 0 2.3rem; }
+  .foot .wrap {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem;
+    font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .section-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+    .sec-label { position: static; }
+    .panel { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .cards, .stack { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .callout { grid-template-columns: 1fr; }
+    .domain { grid-template-columns: 1fr; gap: .35rem; }
+    .nav { display: none; }
+  }
+  @media (max-width: 460px) {
+    .eyebrow { font-size: .61rem; letter-spacing: .05em; gap: .34rem; }
+    .eyebrow .dot { width: .38rem; height: .38rem; }
+    .steps { grid-template-columns: 1fr; }
+    .stat { padding-right: .75rem; }
+    .stat + .stat { padding-left: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .top { position: static; background: #fff; border-bottom-color: #ccc; }
+    .section, .builder, .stats, .card, .step, .domain, .stack-group, .foot { border-color: #ccc; }
+    .panel, .callout { background: #f7f7f7; border-color: #ccc; }
+    .hero-copy, .prose p, .card p, .step p, .domain p, .panel-body p, .stat-l, .eyebrow, .foot { color: #333; }
+    h1 span, .hero-lede em, .lead em, .after em, .panel h2 em, .card-n, .step-n, .sec-label .n { color: #b83d16; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Ashish</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#profile">Profile</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#approach">Approach</a>
+      <a href="#domains">Domains</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#open-source">Open source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Software engineer <span class="sep" aria-hidden="true">/</span> Systems thinker <span class="sep" aria-hidden="true">/</span> Open source</p>
+    <h1 id="hero-title">Ashish<span aria-hidden="true">.</span></h1>
+    <p class="hero-lede">I design, ship, and operate software where <em>reliability matters</em>, from core infrastructure to agentic AI.</p>
+    <p class="hero-copy">
+      <strong>More than ten years building production systems</strong> across application development, infrastructure, quality assurance, security compliance, and team leadership.
+    </p>
+
+    <div class="stats" role="list" aria-label="At a glance">
+      <div class="stat" role="listitem">
+        <span class="stat-v">10+</span>
+        <span class="stat-l">Years shipping software</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="stat-v">6</span>
+        <span class="stat-l">Core disciplines owned</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="stat-v">5</span>
+        <span class="stat-l">Industries &amp; regulated domains</span>
+      </div>
+      <div class="stat" role="listitem">
+        <span class="stat-v">OSS</span>
+        <span class="stat-l">Independent projects &amp; tooling</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="profile" aria-labelledby="profile-title">
+    <div class="wrap section-grid">
+      <h2 class="sec-label" id="profile-title"><span class="n">01</span> Profile</h2>
+      <div>
+        <p class="lead">Good engineering shows up in the <em>handoffs most teams miss.</em></p>
+        <div class="prose">
+          <p>
+            Crossing role boundaries builds a sharper instinct. Decisions about data modeling, runtime performance, failure modes, and operational cost stop sitting in separate silos once you have personally carried them in production.
+          </p>
+          <p>
+            My bias is toward calm, durable software: clear boundaries, legible code, fewer moving parts, and architectures that stay understandable long after launch.
+          </p>
+          <p>
+            In senior and <strong>leadership positions</strong>, that shows up as practical technical standards, thoughtful mentorship, and steady trade-offs under real business constraints.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+    <div class="wrap section-grid">
+      <h2 class="sec-label" id="capabilities-title"><span class="n">02</span> Capabilities</h2>
+      <div>
+        <div class="cards">
+          <article class="card">
+            <p class="card-n">01</p>
+            <h3>Software architecture &amp; full-stack</h3>
+            <p>Designing REST APIs, distributed services, relational schemas, web interfaces, and mobile apps for readability and sustained growth.</p>
+          </article>
+          <article class="card">
+            <p class="card-n">02</p>
+            <h3>Quality &amp; verification</h3>
+            <p>Structuring unit, integration, contract, and functional test coverage that catches regressions early and protects critical paths.</p>
+          </article>
+          <article class="card">
+            <p class="card-n">03</p>
+            <h3>Infrastructure &amp; networking</h3>
+            <p>Working comfortably below the application tier: routing, transport, Linux and Windows servers, containerized hosts, hardening, and root-cause triage.</p>
+          </article>
+          <article class="card">
+            <p class="card-n">04</p>
+            <h3>Delivery automation &amp; DevOps</h3>
+            <p>Building automated CI/CD pipelines, container images, and scripted cloud rollouts that remove manual risk from routine releases.</p>
+          </article>
+          <article class="card">
+            <p class="card-n">05</p>
+            <h3>Security &amp; SOC 2 readiness</h3>
+            <p>Embedding least-privilege access, technical controls, and verifiable audit trails directly into the software so external reviews stay straightforward.</p>
+          </article>
+          <article class="card">
+            <p class="card-n">06</p>
+            <h3>Agentic AI engineering</h3>
+            <p>Orchestrating LLM workflows and tool-using agents for complex operational tasks, backed by deterministic guardrails and measurable evaluation.</p>
+          </article>
+        </div>
+
+        <aside class="callout" aria-label="Engineering leadership">
+          <h3>Engineering leadership</h3>
+          <p><strong>Guiding teams through scoping, code review, incident response, and cross-functional delivery</strong>, keeping technical decisions aligned with risk and schedule.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap section-grid">
+      <h2 class="sec-label" id="approach-title"><span class="n">03</span> Approach</h2>
+      <div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-n">01</span>
+            <h3>Frame</h3>
+            <p>Clarify constraints, edge cases, and success criteria before choosing tools or writing code.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">02</span>
+            <h3>Design</h3>
+            <p>Define explicit contracts, schemas, failure behavior, and security assumptions up front.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">03</span>
+            <h3>Implement</h3>
+            <p>Keep modules focused, testable, and idiomatic so teammates can navigate and extend them without guesswork.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">04</span>
+            <h3>Validate</h3>
+            <p>Exercise happy paths, boundary conditions, and failure scenarios against clear specifications before launch.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">05</span>
+            <h3>Release</h3>
+            <p>Ship incrementally through reproducible pipelines with rollback paths and actionable diagnostics.</p>
+          </article>
+          <article class="step">
+            <span class="step-n">06</span>
+            <h3>Steward</h3>
+            <p>Monitor live health, remove bottlenecks, and keep documentation and compliance records accurate as systems evolve.</p>
+          </article>
+        </div>
+        <p class="after">Most software succeeds or stalls in the <em>quiet details</em> between these steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="domains" aria-labelledby="domains-title">
+    <div class="wrap section-grid">
+      <h2 class="sec-label" id="domains-title"><span class="n">04</span> Domains</h2>
+      <div class="domains">
+        <article class="domain">
+          <h3>Life sciences</h3>
+          <p>Regulated scientific workflows where accuracy, reproducibility, and defensible AI-assisted outputs are essential.</p>
+        </article>
+        <article class="domain">
+          <h3>Banking &amp; financial services</h3>
+          <p>High-integrity financial products, service modernization, and strict API contracts built for transactional reliability.</p>
+        </article>
+        <article class="domain">
+          <h3>Insurance &amp; e-commerce</h3>
+          <p>Customer-facing web and mobile storefronts, authenticated middleware, scheduled data ingestion, and internal operations tools.</p>
+        </article>
+        <article class="domain">
+          <h3>Nuclear fuel &amp; government</h3>
+          <p>Early technical work inside a government nuclear fuel complex, grounded in strict procedure, precision, and safety-critical discipline.</p>
+        </article>
+        <article class="domain">
+          <h3>Compliance &amp; governance</h3>
+          <p>Navigating SOC 2 frameworks, risk assessments, and formal third-party audits across enterprise environments.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="toolkit" aria-labelledby="toolkit-title">
+    <div class="wrap section-grid">
+      <h2 class="sec-label" id="toolkit-title"><span class="n">05</span> Toolkit</h2>
+      <div>
+        <dl class="stack">
+          <div class="stack-group">
+            <dt>Languages</dt>
+            <dd><span>Java</span><span>Python</span><span>Kotlin</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Bash / Shell</span><span>Groovy</span><span>YAML</span></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Backend &amp; APIs</dt>
+            <dd><span>Spring Boot</span><span>Hibernate</span><span>Flask</span><span>Node.js</span><span>Microservices</span><span>REST</span><span>HTTP/2</span><span>JWT</span><span>OAuth 2.0</span><span>OpenAPI</span><span>JSON</span></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Frontend &amp; mobile</dt>
+            <dd><span>Angular</span><span>Ionic</span><span>Android</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>Responsive design</span><span>Accessibility</span></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Data &amp; databases</dt>
+            <dd><span>PostgreSQL</span><span>MySQL</span><span>Oracle</span><span>SQLite</span><span>JPA / JDBC</span><span>Schema design</span><span>Query tuning</span><span>Backup &amp; recovery</span></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Cloud &amp; DevOps</dt>
+            <dd><span>AWS</span><span>Azure</span><span>Docker</span><span>Docker Compose</span><span>Jenkins</span><span>OpenShift</span><span>Git</span><span>CI/CD</span><span>SSH</span><span>TLS / SSL</span><span>Cron &amp; systemd</span><span>Reverse proxies</span></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Operating systems</dt>
+            <dd><span>macOS</span><span>Linux</span><span>Ubuntu</span><span>RHEL</span><span>Windows Server</span><span>Windows</span><span>Virtualization</span><span>UNIX shell</span></dd>
+          </div>
+          <div class="stack-group">
+            <dt>Testing &amp; workflow</dt>
+            <dd><span>JUnit</span><span>Mockito</span><span>Postman</span><span>Integration testing</span><span>Contract testing</span><span>Code review</span><span>Agile</span><span>Scrum</span><span>Kanban</span><span>JIRA</span></dd>
+          </div>
+          <div class="stack-group">
+            <dt>AI &amp; agentic systems</dt>
+            <dd><span>Agentic workflows</span><span>LLM orchestration</span><span>Tool calling</span><span>Context engineering</span><span>RAG pipelines</span><span>Prompt evaluation</span><span>Guardrails</span><span>Human-in-the-loop</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="builder" id="open-source" aria-labelledby="open-source-title">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <p class="panel-label"><span class="n">06</span> Open source &amp; independent work</p>
+          <h2 id="open-source-title">Curious outside <em>working hours.</em></h2>
+        </div>
+        <div class="panel-body">
+          <p>
+            Open source is where I sharpen ideas without committee overhead. In my free time, I build <strong>personal utilities, self-hosted services, and experimental tools</strong> to solve real annoyances and explore new patterns firsthand.
+          </p>
+          <p>
+            Starting from an empty repository demands clarity: choose fewer dependencies, automate tedious tasks, and write code worth maintaining a year later.
+          </p>
+          <ul class="panel-list" aria-label="Independent interests">
+            <li>Open source</li>
+            <li>Self-hosted tools</li>
+            <li>Automation scripts</li>
+            <li>AI prototypes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2027</span>
+    <span>No scripts &middot; No trackers &middot; Static HTML</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Personal Backup Utility</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 42rem; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.65; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 2rem; }
+  .sub { opacity: .7; margin-top: 0; }
+  footer { margin-top: 3rem; font-size: .875rem; opacity: .65; }
+</style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="sub">Personal Backup Utility &middot; last updated 29 August 2026</p>
+
+  <h2>Who this covers</h2>
+  <p>
+    This application is a personal backup tool operated by a single individual — its
+    author — for their own files. It has no other users and is not offered to the public.
+  </p>
+
+  <h2>What data is accessed</h2>
+  <p>
+    The application uses the Google Drive API to write backup files to the author's own
+    Google Drive account, and to read them back when restoring. It accesses no other
+    Google services and no other account.
+  </p>
+
+  <h2>What data is collected</h2>
+  <p>
+    None. The application has no server, no database, no analytics and no telemetry.
+    No information about any person is gathered, stored, transmitted or sold.
+  </p>
+
+  <h2>How data is protected</h2>
+  <p>
+    All files are encrypted on the author's own hardware before being uploaded, using
+    rclone's <em>crypt</em> backend. Both file contents and filenames are encrypted. The
+    encryption keys never leave the author's control, and are not shared with Google or
+    any third party.
+  </p>
+
+  <h2>Data sharing</h2>
+  <p>
+    No data is shared with anyone. The only third party involved is Google, which stores
+    the encrypted files as the author's chosen storage provider under
+    <a href="https://policies.google.com/privacy">Google's own privacy policy</a>.
+  </p>
+
+  <h2>Data retention and removal</h2>
+  <p>
+    Backups are retained at the author's discretion and can be deleted at any time
+    directly from Google Drive. Access can be revoked at any time from the Google
+    Account permissions page.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy can be raised as an issue on the associated GitHub
+    repository.
+  </p>
+
+  <footer>Personal project &middot; not affiliated with Google or rclone.</footer>
+</body>
+</html>
